@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block contenu %}
+<header class="entete">
+  <h1>Les tâches de {{ utilisateur.identifiant }}</h1>
+  <form method="post" action="{{ url_for('deconnexion') }}"><button>Se déconnecter</button></form>
+</header>
+<a class="bouton principal" href="{{ url_for('ajouter') }}">Ajouter une tâche</a>
+
+{% if not taches %}
+  <p class="vide">Aucune tâche pour l'instant. Ajoutez la première.</p>
+{% endif %}
+<ul class="taches">
+{% for t in taches %}
+  <li class="carte {{ 'finie' if t.est_terminee() }}">
+    <h2>{{ t.titre }}</h2>
+    {% if t.description %}<p>{{ t.description }}</p>{% endif %}
+    <p class="meta">
+      {{ 'Terminée' if t.est_terminee() else 'À faire' }}
+      {% if t.date_echeance %} · pour le {{ t.date_echeance.strftime('%d/%m/%Y') }}{% endif %}
+    </p>
+    <div class="actions">
+      <form method="post" action="{{ url_for('terminer', tache_id=t.id) }}">
+        <button>{{ 'Remettre à faire' if t.est_terminee() else 'Terminer' }}</button>
+      </form>
+      {% if not t.est_terminee() %}
+        <a class="bouton" href="{{ url_for('modifier', tache_id=t.id) }}">Modifier</a>
+      {% endif %}
+      <form method="post" action="{{ url_for('supprimer', tache_id=t.id) }}"
+            onsubmit="return confirm('Supprimer cette tâche ?')">
+        <button class="danger">Supprimer</button>
+      </form>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

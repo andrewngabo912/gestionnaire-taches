@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Mes tâches{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    {% block contenu %}{% endblock %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for categorie, texte in messages %}
+        <p class="msg {{ categorie }}" role="status">{{ texte }}</p>
+      {% endfor %}
+    {% endwith %}
+  </main>
+</body>
+</html>

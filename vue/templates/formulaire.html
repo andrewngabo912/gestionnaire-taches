@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titre %}{{ 'Modifier' if tache else 'Ajouter' }} une tâche{% endblock %}
+{% block contenu %}
+<h1>{{ 'Modifier la tâche' if tache else 'Ajouter une tâche' }}</h1>
+<form method="post" class="carte">
+  <label>Titre
+    <input name="titre" required autofocus value="{{ valeurs.get('titre', tache.titre if tache else '') }}">
+  </label>
+  <label>Description
+    <textarea name="description" rows="3">{{ valeurs.get('description', tache.description if tache else '') }}</textarea>
+  </label>
+  <label>Date d'échéance (facultative)
+    <input type="date" name="date_echeance"
+           value="{{ valeurs.get('date_echeance', tache.date_echeance.isoformat() if tache and tache.date_echeance else '') }}">
+  </label>
+  {% if erreur %}<p class="msg erreur" role="alert">{{ erreur }}</p>{% endif %}
+  <div class="actions">
+    <button class="principal">{{ 'Enregistrer' if tache else 'Ajouter' }}</button>
+    <a class="bouton" href="{{ url_for('liste') }}">Annuler</a>
+  </div>
+</form>
+{% endblock %}

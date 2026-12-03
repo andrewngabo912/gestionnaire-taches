@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titre %}Connexion{% endblock %}
+{% block contenu %}
+<h1>Connexion</h1>
+<form method="post" class="carte">
+  <label>Identifiant <input name="identifiant" autocomplete="username" required autofocus></label>
+  <label>Mot de passe <input type="password" name="mot_de_passe" autocomplete="current-password" required></label>
+  {% if erreur %}<p class="msg erreur" role="alert">{{ erreur }}</p>{% endif %}
+  {% if avertissement %}<p class="msg avert" role="alert">Plusieurs échecs de connexion. Vérifiez vos identifiants avant de réessayer.</p>{% endif %}
+  <button class="principal">Se connecter</button>
+</form>
+{% endblock %}
